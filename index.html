@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7df">
+<title>December, just for July ♡</title>
+<style>
+:root{--cream:#fff9e9;--paper:#fffdf6;--yellow:#f5d66d;--gold:#c99b35;--green:#526b4c;--ink:#51452f;--muted:#8d8069;--pink:#e8b9a9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 10% 10%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#fff9e9,#f8edcf 60%,#f7e9d1);background-size:42px 42px,auto;min-height:100vh}
+button{font:inherit}
+.cover{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 16px;text-align:center;position:relative;overflow:hidden}
+.cover-card{max-width:720px;width:100%;padding:clamp(28px,6vw,58px) clamp(20px,6vw,54px);background:rgba(255,253,246,.88);border:1px solid #e9d8a8;border-radius:28px;box-shadow:0 18px 55px #8c71301c;position:relative}
+.cover-card:before,.cover-card:after{content:"✦  ·  ✧  ·  ✦";display:block;color:#c9a64c;letter-spacing:12px;font-size:19px}
+.eyebrow{margin:20px 0 10px;text-transform:uppercase;letter-spacing:4px;font:12px Arial,sans-serif;color:var(--green)}
+h1{font-weight:normal;font-size:clamp(40px,9vw,72px);line-height:1.04;margin:8px 0;color:#8b6c2f}
+h1 span{display:block;font-style:italic;font-size:.72em;color:#a88743;margin-top:8px}
+.subtitle{font-size:clamp(16px,3.5vw,20px);line-height:1.7;max-width:540px;margin:22px auto;color:#76684e}
+.intro{font-size:16px;line-height:1.8;max-width:560px;margin:22px auto}
+.small-heading{font-size:14px;letter-spacing:1.5px;color:#9a7a37;margin-top:28px}
+.signature{font-size:13px;color:#98876b;margin:25px 0 0}
+.open-btn{border:0;border-radius:999px;background:#d9b64e;color:#fffdf5;padding:15px 28px;margin-top:16px;font:600 14px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 7px 18px #b18c3433;cursor:pointer;transition:.2s}
+.open-btn:hover{transform:translateY(-2px);background:#c8a13e}
+.cover-decoration{position:absolute;font-size:28px;color:#c5a04b;opacity:.65}
+.d1{top:8%;left:8%}.d2{top:13%;right:9%}.d3{bottom:10%;left:11%}.d4{bottom:8%;right:10%}
+#calendar{display:none;max-width:1100px;margin:auto;padding:34px 16px 55px}
+.header{text-align:center;margin:0 auto 26px}
+.header h2{font-weight:normal;color:#8b6c2f;font-size:clamp(30px,6vw,46px);margin:0 0 8px}
+.header p{color:var(--muted);line-height:1.6;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.day{min-height:145px;border:1px solid #e7d5a3;border-radius:17px;background:linear-gradient(150deg,#fffdf7,#fff4d6);color:var(--ink);padding:14px 9px;cursor:pointer;box-shadow:0 5px 14px #80652a12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:.18s}
+.day:hover{transform:translateY(-3px);box-shadow:0 9px 20px #80652a20}
+.day .num{font:12px Arial,sans-serif;letter-spacing:2px;color:#9a7a37}
+.day .symbol{font-size:27px}
+.day .name{font-size:15px;line-height:1.25}
+.day.locked{opacity:.57;cursor:not-allowed;background:#f1eadb}
+.day.locked:hover{transform:none}
+.footer{text-align:center;color:#9b8b70;font-size:13px;margin:26px 0 0;line-height:1.6}
+.modal{position:fixed;inset:0;background:#3e3529a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.show{display:flex}
+.modal-card{width:min(560px,100%);max-height:85svh;overflow:auto;background:var(--paper);border:1px solid #e4d19a;border-radius:22px;padding:30px 25px;box-shadow:0 20px 60px #0003;position:relative;text-align:center}
+.close{position:absolute;right:14px;top:10px;border:0;background:transparent;color:#8d8069;font-size:27px;cursor:pointer}
+.modal-day{font:12px Arial,sans-serif;letter-spacing:3px;color:#a18440}
+.modal-card h3{font-size:30px;font-weight:normal;color:#8b6c2f;margin:12px 20px 18px}
+.modal-card p{font-size:17px;line-height:1.8;white-space:pre-line;margin:0;color:#655941}
+.modal-card .extra{margin-top:18px;color:#9a7a37;font-size:14px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.day{min-height:125px}.day .name{font-size:13px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:118px}}
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <span class="cover-decoration d1">✧</span><span class="cover-decoration d2">❄</span>
+  <span class="cover-decoration d3">✦</span><span class="cover-decoration d4">❄</span>
+  <div class="cover-card">
+    <div class="eyebrow">Un pequeño detalle de diciembre</div>
+    <h1>December,<span>just for July ♡</span></h1>
+    <p class="subtitle">24 días, 24 pequeños detalles y un montón de buenos deseos para ti.</p>
+    <div class="small-heading">Algo que siempre me recordará a ti:</div>
+    <p class="intro">Hay personas que llegan sin avisar y, poquito a poquito, hacen que los días se sientan más bonitos. Este diciembre quería regalarte algo diferente: pequeños detalles, canciones, sonrisas y momentos que espero hagan tus días un poquito más especiales.</p>
+    <button class="open-btn" onclick="showCalendar()">Abrir mi calendario ♡</button>
+    <p class="signature">Hecho con cariño por Jorge Santiago Granados Lorenzana<br>y especialmente para ti.</p>
+  </div>
+</section>
+
+<main id="calendar">
+  <div class="header">
+    <h2>Un diciembre para ti ♡</h2>
+    <p>Cada día guarda un pequeño detalle. Toca una puerta para descubrirlo.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="footer">Que cada día te regale una razón para sonreír. ♡<br><span id="previewNote"></span></p>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <button class="close" aria-label="Cerrar" onclick="closeModal()">×</button>
+    <div class="modal-day" id="modalDay"></div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="extra" id="modalExtra"></div>
+  </div>
+</div>
+<script>
+const days = [
+["Una carta para empezar","¡Feliz diciembre, July! ♡\n\nQuería preparar algo diferente para ti, algo que pudieras descubrir poquito a poquito. Cada día guarda un detalle elegido con mucho cariño: una canción, una idea, una frase o una pequeña sorpresa.\n\nNo tienes que hacer nada especial para merecer cosas bonitas. Ojalá este calendario te acompañe y te saque una sonrisa de vez en cuando. Gracias por coincidir en mi camino.","✉"],
+["Una canción para hoy","La canción de hoy es “Diciembre”, de Eslabón Armado.\n\nA veces una canción logra acompañar un momento de una manera muy bonita. Ojalá te guste y se convierta en parte de tu diciembre.","♫"],
+["Un antojito","Hoy toca un pequeño dulce. 🍬\n\nNo es un gran regalo; es solamente una excusa para endulzarte un poquito el día. ¡Disfrútalo!","🍬"],
+["Una frase bonita","“Que nunca te falten motivos para ilusionarte, personas que te hagan bien y momentos que te recuerden lo bonita que puede ser la vida.”\n\nGuarda esta frase para esos días en los que necesites un poquito de luz.","✧"],
+["Un recuerdo de hoy","Actividad de hoy: guarda un recuerdo bonito de este día.\n\nPuede ser una conversación, una canción, algo que te hizo reír o un momento sencillo. A veces las cosas pequeñas terminan siendo las que más recordamos.","📖"],
+["Tu presencia importa","Por si hoy nadie te lo ha recordado: tu presencia importa. Lo que piensas, lo que sientes y la forma en la que eres tienen valor.\n\nNo necesitas tener un día perfecto para merecer cariño, respeto y cosas buenas.","♡"],
+["Noche de película","¡Cupón para una noche de película! 🎬\n\nElige una película que te guste, prepara algo rico y disfruta de un ratito tranquilo. Válido para cuando se te antoje.","🎟"],
+["Tres cosas bonitas","Antes de terminar el día, piensa en tres cosas bonitas que hayan pasado.\n\nPueden ser muy sencillas: algo que te dio risa, algo que lograste o un momento en el que te sentiste en paz. ¡También cuentan las pequeñas cosas!","☼"],
+["Para cuando lo necesites","“Incluso los días nublados forman parte de un cielo bonito. Date tiempo, respira y recuerda que no tienes que resolverlo todo hoy.”\n\nOjalá estas palabras te acompañen cuando las necesites.","☁"],
+["Un abrazo en palabras","Si hoy pudiera regalarte algo en palabras, sería un abrazo lleno de tranquilidad y buenos deseos.\n\nGracias por las conversaciones, las risas y los momentos compartidos. Me alegra haber coincidido contigo y espero que hoy tengas un día bonito.","💌"],
+["Un día para ti","Hoy no hay indirectas ni tareas: solamente un deseo sencillo.\n\nQue tengas un día ligero, que encuentres algo que te haga sonreír y que puedas disfrutarlo a tu manera. ♡","🌼"],
+["Qué bonito coincidir","Quería aprovechar este espacio para decirte algo con sinceridad: me alegra mucho haber coincidido contigo. Me gustan nuestras conversaciones y los momentos que hemos compartido; poco a poco te has vuelto alguien especial para mí.\n\nNo te escribo esto para que sientas presión ni para pedirte una respuesta determinada. Solamente quería ser honesto y agradecerte por formar parte de mis días. Sea cual sea tu sentir, deseo que te pasen cosas bonitas.","♡"],
+["Un postre para ti","¡Cupón para un helado o un postre! 🍦\n\nTú eliges qué se te antoja. Que nunca falte un ratito para disfrutar algo rico y descansar de la rutina.","🍦"],
+["Una canción especial","La canción de hoy es “My Kind of Woman”, de Mac DeMarco.\n\nEscúchala cuando tengas un momento tranquilo. Espero que te guste y que acompañe bonito tu día.","♫"],
+["Una idea para compartir","Piensa en una actividad que te gustaría hacer algún día: visitar un lugar, probar algo nuevo, caminar o simplemente pasar una tarde diferente.\n\nY si me lo permites, me encantaría poder acompañarte algún día en alguna de estas actividades, compartir un ratito contigo y hacer también un recuerdo bonito.","✧"],
+["El regalo invisible","Hay regalos que no vienen envueltos. Por eso hoy quiero regalarte este recordatorio:\n\nNunca dudes de todo lo bonito que hay en ti, de lo que eres capaz y de todas las cosas maravillosas que todavía te esperan.","🎁"],
+["Tú eliges la comida","¡Cupón para una comida de tu elección! 🍽\n\nHoy tú decides qué se te antoja. Ojalá disfrutes mucho ese pequeño gusto.","♡"],
+["Un recordatorio para ti","No olvides darte tiempo para descansar, disfrutar lo que estás viviendo y reconocer todo lo que has avanzado.\n\nNo tienes que ir al mismo ritmo que nadie. Cada paso cuenta, incluso los que parecen pequeños. Espero que te sientas orgullosa de ti.","🌟"],
+["Un deseo","Mi deseo para ti es que este mes te regale momentos tranquilos, risas sinceras, nuevas ilusiones y personas que te hagan sentir valorada.\n\nQue nunca te falten razones para seguir descubriendo cosas bonitas.","⭐"],
+["Algo que merece escucharse","Mereces escuchar cosas bonitas, pero también creerlas: eres una persona valiosa, tienes mucho por descubrir y tu manera de ser merece respeto y cariño.\n\nQue no se te olvide, ni siquiera en los días difíciles.","♡"],
+["Una tarde de plática","¡Cupón para una tarde de plática y una bebida! 🧋\n\nPodemos elegir algo rico para tomar y conversar un rato, sin prisas. Válido cuando a los dos nos venga bien.","☕"],
+["Una mini playlist","Un pequeño espacio para la música: arma una mini playlist con canciones que te hagan sentir bien, te den energía o simplemente te gusten.\n\nLa música también puede convertir un día común en uno especial.","♫"],
+["Un diciembre para recordar","Y aunque mañana este pequeño calendario llegue a su fin, ojalá no se termine la magia de encontrar algo bonito en los días más sencillos. Hay personas que, sin siquiera darse cuenta, se convierten en un recuerdo bonito de un año entero… y tú eres una de ellas.\n\nGracias por formar parte de algo que, para mí, hizo este diciembre un poquito más especial.","✧"],
+["Feliz Navidad, July ♡","¡Feliz Navidad, July! 🎄\n\nEspero que hoy estés rodeada de cariño, tranquilidad y momentos que te hagan feliz. Gracias por haber sido parte de este diciembre y por cada conversación y sonrisa compartida.\n\nTe deseo una Navidad muy bonita y un año lleno de oportunidades, alegrías y sueños cumplidos. Que nunca te falten motivos para sonreír.\n\nCon mucho cariño. ♡","🎄"]
+];
+const symbols = ["✉","♫","🍬","✧","📖","♡","🎟","☼","☁","💌","🌼","♡","🍦","♫","✧","🎁","🍽","🌟","⭐","♡","☕","♫","✧","🎄"];
+const preview = new URLSearchParams(location.search).get("preview")==="1";
+function showCalendar(){
+ document.getElementById("cover").style.display="none";
+ document.getElementById("calendar").style.display="block";
+ document.getElementById("previewNote").textContent=preview?"Vista previa: puedes abrir los 24 días.":"";
+ window.scrollTo(0,0);
+}
+function unlocked(n){
+ if(preview) return true;
+ const now=new Date();
+ const localToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const unlock=new Date(2026,11,n);
+ return localToday>=unlock;
+}
+function build(){
+ const grid=document.getElementById("grid");
+ days.forEach((d,i)=>{
+  const n=i+1,open=unlocked(n);
+  const b=document.createElement("button");
+  b.className="day"+(open?"":" locked");
+  b.innerHTML=`<span class="num">DÍA ${String(n).padStart(2,"0")}</span><span class="symbol">${symbols[i]}</span><span class="name">${d[0]}</span>`;
+  b.disabled=!open;
+  b.addEventListener("click",()=>openDay(n));
+  grid.appendChild(b);
+ });
+}
+function openDay(n){
+ if(!unlocked(n))return;
+ const d=days[n-1];
+ document.getElementById("modalDay").textContent=`DÍA ${String(n).padStart(2,"0")}`;
+ document.getElementById("modalTitle").textContent=d[0];
+ document.getElementById("modalText").textContent=d[1];
+ document.getElementById("modalExtra").textContent=d[2];
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+build();
+</script>
+</body>
+</html>
